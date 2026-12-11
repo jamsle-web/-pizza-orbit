@@ -163,25 +163,29 @@
 
 <script>
   // Función para cambiar entre las secciones
-  function showPage(pageId) {
-    // Ocultar todas las secciones
+   function showPage(pageId) {
     document.querySelectorAll('.page-section').forEach(el => el.classList.remove('active'));
     
-    // Mostrar la sección seleccionada
     const target = document.getElementById('page-' + pageId);
     if (target) {
       target.classList.add('active');
-      // Si es la home, le quitamos el display contents para que se vea normal
       if (pageId === 'home') {
         target.style.display = 'contents';
         target.style.background = 'transparent';
         target.style.position = 'static';
+        if (window.resumeOrbit) window.resumeOrbit(); // Reanudar carrusel
       } else {
         target.style.display = 'block';
         target.style.background = 'var(--bg-b)';
         target.style.position = 'absolute';
+        if (window.pauseOrbit) window.pauseOrbit(); // Pausar carrusel
       }
     }
+
+    document.querySelectorAll('.nav-link').forEach(el => el.classList.remove('active'));
+    const activeLink = document.querySelector(`.nav-link[onclick*="${pageId}"]`);
+    if (activeLink) activeLink.classList.add('active');
+  }
 
     // Actualizar los enlaces del menú
     document.querySelectorAll('.nav-link').forEach(el => el.classList.remove('active'));
