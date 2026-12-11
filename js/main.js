@@ -1,16 +1,16 @@
 (() => {
-  // Cada pizza: fondo de página (centro, borde), tinta, colores del swatch, precio, precio anterior
-   const VARIANTS = [
-    { name: 'Margherita',     img: 'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?q=80&w=900&auto=format&fit=crop', bg: ['#e85d3a', '#a62d1a'], ink: '#fff8f2', sw: ['#e85d3a', '#c94a2a', '#8f2a14'], price: 12.90, was: 16.90 },
-    { name: 'Pepperoni',      img: 'https://images.unsplash.com/photo-1628840042765-356cda07504e?q=80&w=900&auto=format&fit=crop', bg: ['#d93a2b', '#7a0f0a'], ink: '#fff5f2', sw: ['#d93a2b', '#b82a1e', '#6e0d08'], price: 14.90, was: 18.90 },
-    { name: 'Quattro Formaggi', img: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=900&auto=format&fit=crop', bg: ['#f0c96a', '#b8862e'], ink: '#2a1e0a', sw: ['#f0c96a', '#d4a84a', '#8a6420'], price: 15.90, was: 19.90 },
-    { name: 'BBQ Chicken',    img: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=80&w=900&auto=format&fit=crop', bg: ['#8b5a3c', '#3d1f0f'], ink: '#fdf0e6', sw: ['#8b5a3c', '#6e3f24', '#2e1508'], price: 16.90, was: 21.90 },
-    { name: 'Veggie Garden',  img: 'https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?q=80&w=900&auto=format&fit=crop', bg: ['#6b9e4a', '#2d4a1a'], ink: '#f2faf0', sw: ['#6b9e4a', '#4f7d33', '#1e3310'], price: 13.90, was: 17.90 },
+  // Configuración de las pizzas (imágenes locales)
+  const VARIANTS = [
+    { name: 'Margherita',     img: 'img/margherita.png', bg: ['#e85d3a', '#a62d1a'], ink: '#fff8f2', sw: ['#e85d3a', '#c94a2a', '#8f2a14'], price: 12.90, was: 16.90 },
+    { name: 'Pepperoni',      img: 'img/pepperoni.png',  bg: ['#d93a2b', '#7a0f0a'], ink: '#fff5f2', sw: ['#d93a2b', '#b82a1e', '#6e0d08'], price: 14.90, was: 18.90 },
+    { name: 'Quattro Formaggi', img: 'img/quattro.png',  bg: ['#f0c96a', '#b8862e'], ink: '#2a1e0a', sw: ['#f0c96a', '#d4a84a', '#8a6420'], price: 15.90, was: 19.90 },
+    { name: 'BBQ Chicken',    img: 'img/bbq.png',        bg: ['#8b5a3c', '#3d1f0f'], ink: '#fdf0e6', sw: ['#8b5a3c', '#6e3f24', '#2e1508'], price: 16.90, was: 21.90 },
+    { name: 'Veggie Garden',  img: 'img/veggie.png',     bg: ['#6b9e4a', '#2d4a1a'], ink: '#f2faf0', sw: ['#6b9e4a', '#4f7d33', '#1e3310'], price: 13.90, was: 17.90 },
   ];
 
   const pizza = (v) => `<img class="jacket" src="${v.img}" alt="Pizza ${v.name}" width="900" height="900" draggable="false" decoding="async">`;
 
-  // Precarga
+  // Precargar imágenes
   VARIANTS.forEach((v) => { const im = new Image(); im.src = v.img; });
 
   const stage = document.getElementById('stage');
@@ -22,7 +22,7 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let idx = 0, busy = false, timer = 0;
 
-  // Swatches
+  // Crear swatches de colores
   VARIANTS.forEach((v, i) => {
     const b = document.createElement('button');
     b.setAttribute('role', 'radio');
@@ -46,7 +46,7 @@
     document.getElementById('countNow').textContent = pad(i + 1);
   };
 
-  // Anillo orbital
+  // Lógica del anillo orbital
   const STEP = 360 / VARIANTS.length;
   const orbs = VARIANTS.map((v, j) => {
     const el = document.createElement('div');
@@ -56,6 +56,7 @@
     orbit.appendChild(el);
     return el;
   });
+  
   let pos = 0;
   const place = () => {
     const w = orbit.clientWidth, h = orbit.clientHeight;
@@ -76,7 +77,9 @@
       el.style.filter = `brightness(${(0.78 + 0.22 * z).toFixed(3)}) drop-shadow(0 ${Math.round(10 + 20 * z)}px ${Math.round(14 + 26 * z)}px rgba(0,0,0,${(0.18 + 0.12 * z).toFixed(2)}))`;
     });
   };
+  
   const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  
   const go = (i, dir) => {
     const n = VARIANTS.length;
     i = ((i % n) + n) % n;
@@ -98,9 +101,10 @@
     };
     requestAnimationFrame(frame);
   };
+  
   new ResizeObserver(place).observe(orbit);
 
-  // Auto-play 5s
+  // Control del Autoplay (5 segundos)
   const stop = () => {
     clearTimeout(timer);
     timebar.classList.remove('run');
@@ -112,18 +116,25 @@
     timebar.classList.add('run');
     timer = setTimeout(() => { go(idx + 1, 1); restart(); }, 5000);
   };
+  
   const user = (fn) => () => { fn(); restart(); };
   document.getElementById('nextBtn').addEventListener('click', user(() => go(idx + 1, 1)));
   document.getElementById('prev').addEventListener('click', user(() => go(idx - 1, -1)));
+  
   addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowRight') { go(idx + 1, 1); restart(); }
-    if (e.key === 'ArrowLeft') { go(idx - 1, -1); restart(); }
+    // Solo mover con flechas si estamos en la página de inicio
+    if (document.getElementById('page-home').style.display !== 'none') {
+      if (e.key === 'ArrowRight') { go(idx + 1, 1); restart(); }
+      if (e.key === 'ArrowLeft') { go(idx - 1, -1); restart(); }
+    }
   });
+
+  // Pausar autoplay al pasar el ratón
   stage.addEventListener('pointerenter', stop);
   stage.addEventListener('pointerleave', restart);
   document.addEventListener('visibilitychange', () => (document.hidden ? stop() : restart()));
 
-  // Tamaños
+  // Selector de tamaños
   const sizes = document.getElementById('sizes');
   sizes.addEventListener('click', (e) => {
     const b = e.target.closest('button');
@@ -131,6 +142,15 @@
     [...sizes.children].forEach((x) => x.setAttribute('aria-pressed', x === b));
   });
 
+  // Lógica para pausar el carrusel cuando se navega a otra sección
+  window.pauseOrbit = function() {
+    stop();
+  };
+  window.resumeOrbit = function() {
+    restart();
+  };
+
+  // Inicializar
   place();
   paint(0);
   restart();
