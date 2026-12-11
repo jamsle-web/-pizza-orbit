@@ -5,73 +5,42 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Pizza Orbit · Pizza Artesanal</title>
   <meta name="description" content="Cinco pizzas artesanales en un anillo orbital. El color de la página cambia con cada pizza.">
-  <meta name="theme-color" content="#b5420a">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
-  <style>
-    /* ESTILOS EXTRA PARA LAS SECCIONES Y WHATSAPP */
-    .page-section { display: none; position: absolute; inset: 0; z-index: 10; padding: 100px 5vw 40px; background: var(--bg-b); overflow-y: auto; animation: fadeIn .3s ease; }
-    .page-section.active { display: block; }
-    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-    .page-section h2 { font-family: "Outfit", sans-serif; font-size: clamp(32px, 5vw, 64px); margin-bottom: 20px; }
-    .page-section p { font-size: 16px; line-height: 1.6; max-width: 600px; opacity: .9; margin-bottom: 20px; }
-    .close-section { position: absolute; top: 24px; right: 24px; font-size: 24px; background: var(--ink); color: var(--bg-b); width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; cursor: pointer; font-weight: bold; }
-    
-    /* Grid del menú */
-    .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-top: 30px; }
-    .menu-item { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); padding: 20px; border-radius: 16px; display: flex; gap: 15px; align-items: center; }
-    .menu-item img { width: 80px; height: 80px; object-fit: cover; border-radius: 50%; }
-    .menu-item h3 { margin: 0 0 5px; font-family: "Outfit", sans-serif; font-size: 18px; }
-    .menu-item p { margin: 0; font-size: 14px; opacity: .8; }
-
-    /* Botón WhatsApp Flotante */
-    .wa-btn { position: fixed; bottom: 24px; right: 24px; z-index: 100; background: #25D366; color: #fff; width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center; box-shadow: 0 4px 14px rgba(37,211,102,0.4); transition: transform .3s cubic-bezier(.22,1,.36,1); }
-    .wa-btn:hover { transform: scale(1.1); }
-    .wa-btn svg { width: 32px; height: 32px; }
-    
-    /* Footer de créditos */
-    .credits { text-align: center; margin-top: 40px; font-size: 12px; opacity: .6; padding-bottom: 20px; letter-spacing: 0.05em; }
-    .credits a { text-decoration: underline; }
-  </style>
 </head>
 <body>
 
 <div class="stage" id="stage">
   <div class="grain"></div>
 
+  <!-- NAVBAR -->
   <header class="nav">
-    <a href="#" class="logo rise" onclick="showPage('home'); return false;" aria-label="Pizza Orbit inicio">
-      <i>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 2L2 7l10 5 10-5-10-5z"/>
-          <path d="M2 17l10 5 10-5"/>
-          <path d="M2 12l10 5 10-5"/>
-        </svg>
-      </i>
+    <a href="#" class="logo" onclick="showPage('home'); return false;" aria-label="Pizza Orbit inicio">
+      <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></i>
       Pizza Orbit
     </a>
-    <nav class="links rise d1" aria-label="Principal">
+    <nav class="links" aria-label="Principal">
       <a href="#" class="nav-link active" onclick="showPage('home'); return false;">Pizzas</a>
       <a href="#" class="nav-link" onclick="showPage('menu'); return false;">Menú</a>
       <a href="#" class="nav-link" onclick="showPage('nosotros'); return false;">Nosotros</a>
       <a href="#" class="nav-link" onclick="showPage('contacto'); return false;">Contacto</a>
     </nav>
-    <div class="tools rise d2">
-      <button class="icon-btn" aria-label="Buscar"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="9" cy="9" r="6"/><path d="m13.5 13.5 4 4"/></svg></button>
-      <button class="icon-btn bag" aria-label="Carrito, 2 artículos"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 7h12l-1 10H5z"/><path d="M7.5 7V5.5a2.5 2.5 0 0 1 5 0V7" stroke-linecap="round"/></svg><b>2</b></button>
+    <div class="tools">
+      <button class="icon-btn" onclick="openModal('search')" aria-label="Buscar"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="9" cy="9" r="6"/><path d="m13.5 13.5 4 4"/></svg></button>
+      <button class="icon-btn bag" onclick="openModal('cart')" aria-label="Carrito"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 7h12l-1 10H5z"/><path d="M7.5 7V5.5a2.5 2.5 0 0 1 5 0V7" stroke-linecap="round"/></svg><b>2</b></button>
     </div>
   </header>
 
-  <!-- SECCIÓN PRINCIPAL (HOME) -->
+  <!-- VISTA PRINCIPAL (HOME) -->
   <div id="page-home" class="page-section active" style="display: contents; background: transparent; padding: 0; position: static;">
     <main class="main">
-      <section class="left" aria-live="polite">
+      <section class="left">
         <span class="tag rise d2">Horno de piedra · Masa madre</span>
         <h1 class="rise d3"><span>Sabor que</span><span>da la vuelta</span></h1>
         <p class="lede rise d4">Masa fermentada 48 horas, ingredientes de temporada y un golpe de horno a 450°C. Cinco pizzas que giran alrededor de tu antojo.</p>
-        <ul class="feats rise d4" aria-label="Características">
+        <ul class="feats rise d4">
           <li><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M7 1.5v11M2.2 4.2l9.6 5.6M2.2 9.8l9.6-5.6"/></svg>Masa madre 48h</li>
           <li><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M7 1.8C5 4.6 3.6 6.6 3.6 8.4a3.4 3.4 0 0 0 6.8 0C10.4 6.6 9 4.6 7 1.8z"/></svg>Horno 450°C</li>
           <li><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9.5c1.8-4.6 5-7 9-7-.3 4.4-3 7.6-7.4 8.2M2.5 11.5l3.6-3.6"/></svg>Ingredientes frescos</li>
@@ -84,7 +53,7 @@
         <div class="shadow"></div>
       </div>
 
-      <aside class="right rise d4" aria-label="Precio y tamaño">
+      <aside class="right">
         <div class="price-row">
           <span class="price" id="price">$12.90</span>
           <span class="was" id="was">$16.90</span>
@@ -112,46 +81,77 @@
         <button id="nextBtn" aria-label="Pizza siguiente"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 3l4 4-4 4"/></svg></button>
       </div>
       <p class="motto rise d5">Recién horneada,<br>disfrutada en cada bocado.</p>
-      <div class="count rise d5" aria-live="polite">
+      <div class="count rise d5">
         <span class="count-name" id="countName">Margherita</span>
-        <div class="count-row"><b id="countNow">01</b><span class="timebar" aria-hidden="true"><i id="timebar"></i></span><span id="countAll">05</span></div>
+        <div class="count-row"><b id="countNow">01</b><span class="timebar"><i id="timebar"></i></span><span id="countAll">05</span></div>
       </div>
     </footer>
   </div>
 
-  <!-- SECCIÓN MENÚ -->
+  <!-- VISTA MENÚ -->
   <div id="page-menu" class="page-section">
     <div class="close-section" onclick="showPage('home')">&times;</div>
     <h2>Nuestro Menú</h2>
     <p>Todas nuestras pizzas están hechas con masa madre fermentada por 48 horas y horneadas a 450°C. Elige tu favorita.</p>
     <div class="menu-grid">
-      <div class="menu-item"><img src="img/margherita.png" alt="Margherita"><div><h3>Margherita</h3><p>Salsa de tomate, mozzarella fresca, albahaca.</p></div></div>
-      <div class="menu-item"><img src="img/pepperoni.png" alt="Pepperoni"><div><h3>Pepperoni</h3><p>Doble pepperoni, mozzarella y orégano.</p></div></div>
-      <div class="menu-item"><img src="img/quattro.png" alt="Quattro Formaggi"><div><h3>Quattro Formaggi</h3><p>Mozzarella, gorgonzola, parmesano y fontina.</p></div></div>
-      <div class="menu-item"><img src="img/bbq.png" alt="BBQ Chicken"><div><h3>BBQ Chicken</h3><p>Pollo asado, salsa BBQ, cebolla morada.</p></div></div>
-      <div class="menu-item"><img src="img/veggie.png" alt="Veggie Garden"><div><h3>Veggie Garden</h3><p>Pimientos, champiñones, aceitunas y tomate cherry.</p></div></div>
+      <div class="menu-item"><img src="img/margherita.png" alt="Margherita"><div><h3>Margherita</h3><p>Salsa de tomate, mozzarella fresca, albahaca. <b>$12.90</b></p></div></div>
+      <div class="menu-item"><img src="img/pepperoni.png" alt="Pepperoni"><div><h3>Pepperoni</h3><p>Doble pepperoni, mozzarella y orégano. <b>$14.90</b></p></div></div>
+      <div class="menu-item"><img src="img/quattro.png" alt="Quattro Formaggi"><div><h3>Quattro Formaggi</h3><p>Mozzarella, gorgonzola, parmesano y fontina. <b>$15.90</b></p></div></div>
+      <div class="menu-item"><img src="img/bbq.png" alt="BBQ Chicken"><div><h3>BBQ Chicken</h3><p>Pollo asado, salsa BBQ, cebolla morada. <b>$16.90</b></p></div></div>
+      <div class="menu-item"><img src="img/veggie.png" alt="Veggie Garden"><div><h3>Veggie Garden</h3><p>Pimientos, champiñones, aceitunas y tomate cherry. <b>$13.90</b></p></div></div>
     </div>
-    <div class="credits">Creado por <a href="#" target="_blank">Wilkyjams Dev</a></div>
+    <div class="credits">Creado por <a href="https://github.com/jamle-web" target="_blank">Wilkyjams Dev</a></div>
   </div>
 
-  <!-- SECCIÓN NOSOTROS -->
+  <!-- VISTA NOSOTROS -->
   <div id="page-nosotros" class="page-section">
     <div class="close-section" onclick="showPage('home')">&times;</div>
     <h2>Nuestra Historia</h2>
     <p>En Pizza Orbit creemos que la pizza es un arte. Desde 2018, hemos perfeccionado la fermentación lenta de nuestra masa madre, seleccionando ingredientes locales y horneando a la perfección en nuestro horno de piedra.</p>
-    <p>Cada pizza que sale de nuestro horno es una órbita de sabor que gira alrededor de la tradición y la innovación.</p>
-    <div class="credits">Creado por <a href="#" target="_blank">Wilkyjams Dev</a></div>
+    <p>Cada pizza que sale de nuestro horno es una órbita de sabor que gira alrededor de la tradición y la innovación. No solo hacemos pizza, creamos experiencias.</p>
+    <div class="credits">Creado por <a href="https://github.com/jamle-web" target="_blank">Wilkyjams Dev</a></div>
   </div>
 
-  <!-- SECCIÓN CONTACTO -->
+  <!-- VISTA CONTACTO -->
   <div id="page-contacto" class="page-section">
     <div class="close-section" onclick="showPage('home')">&times;</div>
     <h2>Contacto</h2>
     <p>¿Tienes alguna pregunta, quieres reservar o hacer un pedido especial? ¡Escríbenos!</p>
-    <p><strong>Teléfono:</strong> +1 (555) 123-4567</p>
-    <p><strong>Email:</strong> hola@pizzaorbit.com</p>
-    <p><strong>Dirección:</strong> Calle Falsa 123, Ciudad Pizza</p>
-    <div class="credits">Creado por <a href="#" target="_blank">Wilkyjams Dev</a></div>
+    <p><strong>Teléfono:</strong> +1 (555) 123-4567<br>
+    <strong>Email:</strong> hola@pizzaorbit.com<br>
+    <strong>Dirección:</strong> Calle Falsa 123, Ciudad Pizza</p>
+    <div class="credits">Creado por <a href="https://github.com/jamle-web" target="_blank">Wilkyjams Dev</a></div>
+  </div>
+
+  <!-- MODAL DE BÚSQUEDA (Oculto por defecto) -->
+  <div id="modal-search" class="modal-overlay">
+    <div class="modal-content">
+      <button class="close-modal" onclick="closeModal('search')">&times;</button>
+      <h2>Buscar</h2>
+      <input type="text" placeholder="Busca tu pizza favorita..." class="search-input">
+      <p style="font-size: 13px; opacity: 0.7; margin-top: 10px;">Presiona Enter para buscar.</p>
+    </div>
+  </div>
+
+  <!-- MODAL DE CARRITO (Oculto por defecto) -->
+  <div id="modal-cart" class="modal-overlay">
+    <div class="modal-content">
+      <button class="close-modal" onclick="closeModal('cart')">&times;</button>
+      <h2>Tu Carrito</h2>
+      <div class="cart-item">
+        <span>1x Pizza Margherita</span>
+        <span>$12.90</span>
+      </div>
+      <div class="cart-item">
+        <span>1x Pizza Pepperoni</span>
+        <span>$14.90</span>
+      </div>
+      <div class="cart-total">
+        <strong>Total:</strong>
+        <strong>$27.80</strong>
+      </div>
+      <button class="cta" style="width: 100%; justify-content: center; margin-top: 20px;" onclick="alert('Funcionalidad de pago próximamente')">Pagar ahora</button>
+    </div>
   </div>
 
 </div>
@@ -162,23 +162,22 @@
 </a>
 
 <script>
-  // Función para cambiar entre las secciones
-   function showPage(pageId) {
-    document.querySelectorAll('.page-section').forEach(el => el.classList.remove('active'));
+  // Lógica de navegación entre secciones
+  function showPage(pageId) {
+    document.querySelectorAll('.page-section').forEach(el => {
+      el.classList.remove('active');
+      el.style.display = 'none';
+    });
     
     const target = document.getElementById('page-' + pageId);
     if (target) {
       target.classList.add('active');
       if (pageId === 'home') {
         target.style.display = 'contents';
-        target.style.background = 'transparent';
-        target.style.position = 'static';
-        if (window.resumeOrbit) window.resumeOrbit(); // Reanudar carrusel
+        if (window.resumeOrbit) window.resumeOrbit();
       } else {
         target.style.display = 'block';
-        target.style.background = 'var(--bg-b)';
-        target.style.position = 'absolute';
-        if (window.pauseOrbit) window.pauseOrbit(); // Pausar carrusel
+        if (window.pauseOrbit) window.pauseOrbit();
       }
     }
 
@@ -187,11 +186,24 @@
     if (activeLink) activeLink.classList.add('active');
   }
 
-    // Actualizar los enlaces del menú
-    document.querySelectorAll('.nav-link').forEach(el => el.classList.remove('active'));
-    const activeLink = document.querySelector(`.nav-link[onclick*="${pageId}"]`);
-    if (activeLink) activeLink.classList.add('active');
+  // Lógica de Modales (Buscar y Carrito)
+  function openModal(id) {
+    document.getElementById('modal-' + id).classList.add('active');
+    if (window.pauseOrbit) window.pauseOrbit();
   }
+  function closeModal(id) {
+    document.getElementById('modal-' + id).classList.remove('active');
+    if (window.resumeOrbit) window.resumeOrbit();
+  }
+  // Cerrar modal al hacer clic fuera
+  document.querySelectorAll('.modal-overlay').forEach(overlay => {
+    overlay.addEventListener('click', (e) => {
+      if (e.target === overlay) {
+        overlay.classList.remove('active');
+        if (window.resumeOrbit) window.resumeOrbit();
+      }
+    });
+  });
 </script>
 
 <script src="js/main.js" defer></script>
