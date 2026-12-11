@@ -90,40 +90,113 @@
 
   <!-- VISTA MENÚ -->
   <div id="page-menu" class="page-section">
-    <div class="close-section" onclick="showPage('home')">&times;</div>
-    <h2>Nuestro Menú</h2>
-    <p>Todas nuestras pizzas están hechas con masa madre fermentada por 48 horas y horneadas a 450°C. Elige tu favorita.</p>
-    <div class="menu-grid">
-      <div class="menu-item"><img src="img/margherita.png" alt="Margherita"><div><h3>Margherita</h3><p>Salsa de tomate, mozzarella fresca, albahaca. <b>$12.90</b></p></div></div>
-      <div class="menu-item"><img src="img/pepperoni.png" alt="Pepperoni"><div><h3>Pepperoni</h3><p>Doble pepperoni, mozzarella y orégano. <b>$14.90</b></p></div></div>
-      <div class="menu-item"><img src="img/quattro.png" alt="Quattro Formaggi"><div><h3>Quattro Formaggi</h3><p>Mozzarella, gorgonzola, parmesano y fontina. <b>$15.90</b></p></div></div>
-      <div class="menu-item"><img src="img/bbq.png" alt="BBQ Chicken"><div><h3>BBQ Chicken</h3><p>Pollo asado, salsa BBQ, cebolla morada. <b>$16.90</b></p></div></div>
-      <div class="menu-item"><img src="img/veggie.png" alt="Veggie Garden"><div><h3>Veggie Garden</h3><p>Pimientos, champiñones, aceitunas y tomate cherry. <b>$13.90</b></p></div></div>
+    <button class="close-section" onclick="showPage('home')">Cerrar &times;</button>
+    <div class="content-wrapper">
+      <h2>Nuestro Menú</h2>
+      <p class="section-desc">Todas nuestras pizzas están hechas con masa madre fermentada por 48 horas y horneadas a 450°C. Elige tu favorita.</p>
+      <div class="menu-grid">
+        <div class="menu-item"><img src="img/margherita.png" alt="Margherita"><div><h3>Margherita</h3><p>Salsa de tomate, mozzarella fresca, albahaca. <b>$12.90</b></p></div></div>
+        <div class="menu-item"><img src="img/pepperoni.png" alt="Pepperoni"><div><h3>Pepperoni</h3><p>Doble pepperoni, mozzarella y orégano. <b>$14.90</b></p></div></div>
+        <div class="menu-item"><img src="img/quattro.png" alt="Quattro Formaggi"><div><h3>Quattro Formaggi</h3><p>Mozzarella, gorgonzola, parmesano y fontina. <b>$15.90</b></p></div></div>
+        <div class="menu-item"><img src="img/bbq.png" alt="BBQ Chicken"><div><h3>BBQ Chicken</h3><p>Pollo asado, salsa BBQ, cebolla morada. <b>$16.90</b></p></div></div>
+        <div class="menu-item"><img src="img/veggie.png" alt="Veggie Garden"><div><h3>Veggie Garden</h3><p>Pimientos, champiñones, aceitunas y tomate cherry. <b>$13.90</b></p></div></div>
+      </div>
+      <div class="credits">Creado por <a href="https://github.com/jamle-web" target="_blank">Wilkyjams Dev</a></div>
     </div>
-    <div class="credits">Creado por <a href="https://github.com/jamle-web" target="_blank">Wilkyjams Dev</a></div>
   </div>
 
-  <!-- VISTA NOSOTROS -->
+  <!-- VISTA NOSOTROS (REDISEÑADA) -->
   <div id="page-nosotros" class="page-section">
-    <div class="close-section" onclick="showPage('home')">&times;</div>
-    <h2>Nuestra Historia</h2>
-    <p>En Pizza Orbit creemos que la pizza es un arte. Desde 2018, hemos perfeccionado la fermentación lenta de nuestra masa madre, seleccionando ingredientes locales y horneando a la perfección en nuestro horno de piedra.</p>
-    <p>Cada pizza que sale de nuestro horno es una órbita de sabor que gira alrededor de la tradición y la innovación. No solo hacemos pizza, creamos experiencias.</p>
-    <div class="credits">Creado por <a href="https://github.com/jamle-web" target="_blank">Wilkyjams Dev</a></div>
+    <button class="close-section" onclick="showPage('home')">Cerrar &times;</button>
+    <div class="content-wrapper">
+      <div class="about-layout">
+        <div class="about-text">
+          <h2>El arte de la masa madre</h2>
+          <p class="section-desc">En Pizza Orbit creemos que la pizza es un arte. Desde 2018, hemos perfeccionado la fermentación lenta de nuestra masa madre, seleccionando ingredientes locales y horneando a la perfección en nuestro horno de piedra.</p>
+          
+          <div class="pillars-grid">
+            <div class="pillar">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+              <h4>Fermentación 48h</h4>
+              <p>Nuestra masa es ligera, digestiva y llena de sabor gracias al tiempo.</p>
+            </div>
+            <div class="pillar">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+              <h4>Horno de piedra</h4>
+              <p>Sellamos los jugos y logramos una textura crujiente e inigualable.</p>
+            </div>
+            <div class="pillar">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+              <h4>Ingredientes locales</h4>
+              <p>Trabajamos con productores de la zona para garantizar frescura.</p>
+            </div>
+          </div>
+
+          <blockquote class="pull-quote">
+            "No solo hacemos pizza, creamos experiencias que giran alrededor de la tradición."
+          </blockquote>
+        </div>
+        <div class="about-image">
+          <!-- Reemplaza esta URL por una foto real de tu equipo u horno -->
+          <img src="https://images.unsplash.com/photo-1555072956-7758bb206aa1?q=80&w=800&auto=format&fit=crop" alt="Horno de piedra Pizza Orbit">
+          <div class="image-overlay"></div>
+        </div>
+      </div>
+      <div class="credits">Creado por <a href="https://github.com/jamle-web" target="_blank">Wilkyjams Dev</a></div>
+    </div>
   </div>
 
-  <!-- VISTA CONTACTO -->
+  <!-- VISTA CONTACTO (REDISEÑADA) -->
   <div id="page-contacto" class="page-section">
-    <div class="close-section" onclick="showPage('home')">&times;</div>
-    <h2>Contacto</h2>
-    <p>¿Tienes alguna pregunta, quieres reservar o hacer un pedido especial? ¡Escríbenos!</p>
-    <p><strong>Teléfono:</strong> +1 (555) 123-4567<br>
-    <strong>Email:</strong> hola@pizzaorbit.com<br>
-    <strong>Dirección:</strong> Calle Falsa 123, Ciudad Pizza</p>
-    <div class="credits">Creado por <a href="https://github.com/jamle-web" target="_blank">Wilkyjams Dev</a></div>
+    <button class="close-section" onclick="showPage('home')">Cerrar &times;</button>
+    <div class="content-wrapper">
+      <div class="contact-layout">
+        <div class="contact-info">
+          <h2>Hablemos de pizza</h2>
+          <p class="section-desc">¿Tienes alguna pregunta, quieres reservar o hacer un pedido especial? Estamos aquí para ayudarte.</p>
+          
+          <a href="https://wa.me/15551234567" target="_blank" class="cta-whatsapp">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+            Pedir por WhatsApp
+          </a>
+
+          <div class="contact-cards">
+            <div class="contact-card">
+              <span class="card-icon">📞</span>
+              <div>
+                <h4>Llámanos</h4>
+                <a href="tel:+15551234567">+1 (555) 123-4567</a>
+              </div>
+            </div>
+            <div class="contact-card">
+              <span class="card-icon">📍</span>
+              <div>
+                <h4>Visítanos</h4>
+                <a href="https://maps.google.com/?q=Calle+Falsa+123" target="_blank">Calle Falsa 123, Ciudad Pizza</a>
+              </div>
+            </div>
+            <div class="contact-card">
+              <span class="card-icon">🕒</span>
+              <div>
+                <h4>Horario</h4>
+                <p>Lun - Dom: 12:00 - 23:00</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-map">
+          <div class="map-placeholder">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <p>Estamos aquí</p>
+          </div>
+        </div>
+      </div>
+      <div class="credits">Creado por <a href="https://github.com/jamle-web" target="_blank">Wilkyjams Dev</a></div>
+    </div>
   </div>
 
-  <!-- MODAL DE BÚSQUEDA (Oculto por defecto) -->
+  <!-- MODAL DE BÚSQUEDA -->
   <div id="modal-search" class="modal-overlay">
     <div class="modal-content">
       <button class="close-modal" onclick="closeModal('search')">&times;</button>
@@ -133,23 +206,14 @@
     </div>
   </div>
 
-  <!-- MODAL DE CARRITO (Oculto por defecto) -->
+  <!-- MODAL DE CARRITO -->
   <div id="modal-cart" class="modal-overlay">
     <div class="modal-content">
       <button class="close-modal" onclick="closeModal('cart')">&times;</button>
       <h2>Tu Carrito</h2>
-      <div class="cart-item">
-        <span>1x Pizza Margherita</span>
-        <span>$12.90</span>
-      </div>
-      <div class="cart-item">
-        <span>1x Pizza Pepperoni</span>
-        <span>$14.90</span>
-      </div>
-      <div class="cart-total">
-        <strong>Total:</strong>
-        <strong>$27.80</strong>
-      </div>
+      <div class="cart-item"><span>1x Pizza Margherita</span><span>$12.90</span></div>
+      <div class="cart-item"><span>1x Pizza Pepperoni</span><span>$14.90</span></div>
+      <div class="cart-total"><strong>Total:</strong><strong>$27.80</strong></div>
       <button class="cta" style="width: 100%; justify-content: center; margin-top: 20px;" onclick="alert('Funcionalidad de pago próximamente')">Pagar ahora</button>
     </div>
   </div>
@@ -162,7 +226,6 @@
 </a>
 
 <script>
-  // Lógica de navegación entre secciones
   function showPage(pageId) {
     document.querySelectorAll('.page-section').forEach(el => {
       el.classList.remove('active');
@@ -184,9 +247,11 @@
     document.querySelectorAll('.nav-link').forEach(el => el.classList.remove('active'));
     const activeLink = document.querySelector(`.nav-link[onclick*="${pageId}"]`);
     if (activeLink) activeLink.classList.add('active');
+    
+    // Scroll to top on page change
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
-  // Lógica de Modales (Buscar y Carrito)
   function openModal(id) {
     document.getElementById('modal-' + id).classList.add('active');
     if (window.pauseOrbit) window.pauseOrbit();
@@ -195,7 +260,6 @@
     document.getElementById('modal-' + id).classList.remove('active');
     if (window.resumeOrbit) window.resumeOrbit();
   }
-  // Cerrar modal al hacer clic fuera
   document.querySelectorAll('.modal-overlay').forEach(overlay => {
     overlay.addEventListener('click', (e) => {
       if (e.target === overlay) {
