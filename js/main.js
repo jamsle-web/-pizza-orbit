@@ -1,11 +1,11 @@
 (() => {
   // Cada pizza: fondo de página (centro, borde), tinta, colores del swatch, precio, precio anterior
-  const VARIANTS = [
-    { name: 'Margherita',     img: 'img/margherita.webp', bg: ['#e85d3a', '#a62d1a'], ink: '#fff8f2', sw: ['#e85d3a', '#c94a2a', '#8f2a14'], price: 12.90, was: 16.90 },
-    { name: 'Pepperoni',      img: 'img/pepperoni.webp',  bg: ['#d93a2b', '#7a0f0a'], ink: '#fff5f2', sw: ['#d93a2b', '#b82a1e', '#6e0d08'], price: 14.90, was: 18.90 },
-    { name: 'Quattro Formaggi', img: 'img/quattro.webp',  bg: ['#f0c96a', '#b8862e'], ink: '#2a1e0a', sw: ['#f0c96a', '#d4a84a', '#8a6420'], price: 15.90, was: 19.90 },
-    { name: 'BBQ Chicken',    img: 'img/bbq.webp',        bg: ['#8b5a3c', '#3d1f0f'], ink: '#fdf0e6', sw: ['#8b5a3c', '#6e3f24', '#2e1508'], price: 16.90, was: 21.90 },
-    { name: 'Veggie Garden',  img: 'img/veggie.webp',     bg: ['#6b9e4a', '#2d4a1a'], ink: '#f2faf0', sw: ['#6b9e4a', '#4f7d33', '#1e3310'], price: 13.90, was: 17.90 },
+   const VARIANTS = [
+    { name: 'Margherita',     img: 'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?q=80&w=900&auto=format&fit=crop', bg: ['#e85d3a', '#a62d1a'], ink: '#fff8f2', sw: ['#e85d3a', '#c94a2a', '#8f2a14'], price: 12.90, was: 16.90 },
+    { name: 'Pepperoni',      img: 'https://images.unsplash.com/photo-1628840042765-356cda07504e?q=80&w=900&auto=format&fit=crop', bg: ['#d93a2b', '#7a0f0a'], ink: '#fff5f2', sw: ['#d93a2b', '#b82a1e', '#6e0d08'], price: 14.90, was: 18.90 },
+    { name: 'Quattro Formaggi', img: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=900&auto=format&fit=crop', bg: ['#f0c96a', '#b8862e'], ink: '#2a1e0a', sw: ['#f0c96a', '#d4a84a', '#8a6420'], price: 15.90, was: 19.90 },
+    { name: 'BBQ Chicken',    img: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=80&w=900&auto=format&fit=crop', bg: ['#8b5a3c', '#3d1f0f'], ink: '#fdf0e6', sw: ['#8b5a3c', '#6e3f24', '#2e1508'], price: 16.90, was: 21.90 },
+    { name: 'Veggie Garden',  img: 'https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?q=80&w=900&auto=format&fit=crop', bg: ['#6b9e4a', '#2d4a1a'], ink: '#f2faf0', sw: ['#6b9e4a', '#4f7d33', '#1e3310'], price: 13.90, was: 17.90 },
   ];
 
   const pizza = (v) => `<img class="jacket" src="${v.img}" alt="Pizza ${v.name}" width="900" height="900" draggable="false" decoding="async">`;
