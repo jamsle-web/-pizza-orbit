@@ -1,4 +1,5 @@
 (() => {
+  // Configuración de las pizzas
   const VARIANTS = [
     { name: 'Margherita',     img: 'img/margherita.png', bg: ['#e85d3a', '#a62d1a'], ink: '#fff8f2', sw: ['#e85d3a', '#c94a2a', '#8f2a14'], price: 12.90, was: 16.90 },
     { name: 'Pepperoni',      img: 'img/pepperoni.png',  bg: ['#d93a2b', '#7a0f0a'], ink: '#fff5f2', sw: ['#d93a2b', '#b82a1e', '#6e0d08'], price: 14.90, was: 18.90 },
@@ -9,17 +10,24 @@
 
   const pizza = (v) => `<img class="jacket" src="${v.img}" alt="Pizza ${v.name}" width="900" height="900" draggable="false" decoding="async">`;
 
+  // Precargar imágenes
   VARIANTS.forEach((v) => { const im = new Image(); im.src = v.img; });
 
+  // Elementos del DOM
   const stage = document.getElementById('stage');
   const orbit = document.getElementById('orbit');
   const swatches = document.getElementById('swatches');
   const timebar = document.getElementById('timebar');
   const pad = (n) => String(n).padStart(2, '0');
+  
+  // Solo ejecutar la lógica del carrusel si estamos en la página de inicio
+  if (!orbit || !swatches || !timebar) return;
+
   document.getElementById('countAll').textContent = pad(VARIANTS.length);
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let idx = 0, busy = false, timer = 0;
 
+  // Crear los swatches de colores
   VARIANTS.forEach((v, i) => {
     const b = document.createElement('button');
     b.setAttribute('role', 'radio');
@@ -29,6 +37,7 @@
     swatches.appendChild(b);
   });
 
+  // Función que pinta los datos de la pizza activa
   const paint = (i) => {
     const v = VARIANTS[i];
     stage.style.setProperty('--bg-a', v.bg[0]);
@@ -43,6 +52,7 @@
     document.getElementById('countNow').textContent = pad(i + 1);
   };
 
+  // Lógica del anillo orbital (posicionamiento 3D simulado)
   const STEP = 360 / VARIANTS.length;
   const orbs = VARIANTS.map((v, j) => {
     const el = document.createElement('div');
@@ -57,16 +67,18 @@
   const place = () => {
     const w = orbit.clientWidth, h = orbit.clientHeight;
     const vw = window.innerWidth;
+    // Radio responsivo
     const radius = w * (vw <= 1000 ? 0.4 : vw < 1400 ? 0.37 : vw < 1600 ? 0.42 : 0.4);
     orbs.forEach((el, j) => {
       let a = ((j - pos) * -STEP) % 360;
       if (a > 180) a -= 360;
       if (a < -180) a += 360;
       const r = (a * Math.PI) / 180;
-      const z = (Math.cos(r) + 1) / 2;
+      const z = (Math.cos(r) + 1) / 2; // 1 = frente, 0 = fondo
       const scale = 0.24 + 0.76 * Math.pow(z, 3.2);
       const x = Math.sin(r) * radius;
       const y = (1 - z) * h * 0.22;
+      
       el.style.transform = `translate(${x.toFixed(1)}px, calc(-50% + ${y.toFixed(1)}px)) scale(${scale.toFixed(3)})`;
       el.style.zIndex = String(Math.round(z * 100));
       el.style.opacity = String(Math.min(1, Math.max(0, (z - 0.12) * 3)).toFixed(3));
@@ -80,12 +92,15 @@
     const n = VARIANTS.length;
     i = ((i % n) + n) % n;
     if (i === idx || busy) return;
+    // Calculamos la ruta más corta para girar
     let delta = dir ? dir * (((dir > 0 ? i - idx : idx - i) % n + n) % n) : ((i - idx + n + Math.floor(n / 2)) % n) - Math.floor(n / 2);
     if (!delta) delta = i - idx;
     const from = pos, to = pos + delta;
     idx = i;
     paint(i);
+    
     if (reduce) { pos = to; place(); return; }
+    
     busy = true;
     const t0 = performance.now(), dur = 1000 + 180 * (Math.abs(delta) - 1);
     const frame = (t) => {
@@ -98,8 +113,10 @@
     requestAnimationFrame(frame);
   };
   
+  // Observador para recalcular posiciones si la ventana cambia de tamaño
   new ResizeObserver(place).observe(orbit);
 
+  // Control del Autoplay
   const stop = () => {
     clearTimeout(timer);
     timebar.classList.remove('run');
@@ -107,15 +124,17 @@
   const restart = () => {
     stop();
     if (reduce) return;
-    void timebar.offsetWidth;
+    void timebar.offsetWidth; // Reinicia la animación CSS
     timebar.classList.add('run');
     timer = setTimeout(() => { go(idx + 1, 1); restart(); }, 5000);
   };
   
+  // Eventos de los botones
   const user = (fn) => () => { fn(); restart(); };
   document.getElementById('nextBtn').addEventListener('click', user(() => go(idx + 1, 1)));
   document.getElementById('prev').addEventListener('click', user(() => go(idx - 1, -1)));
   
+  // Teclado (Solo en la vista Home)
   addEventListener('keydown', (e) => {
     if (document.getElementById('page-home').style.display !== 'none') {
       if (e.key === 'ArrowRight') { go(idx + 1, 1); restart(); }
@@ -123,10 +142,12 @@
     }
   });
 
+  // Pausar autoplay al interactuar
   stage.addEventListener('pointerenter', stop);
   stage.addEventListener('pointerleave', restart);
   document.addEventListener('visibilitychange', () => (document.hidden ? stop() : restart()));
 
+  // Selector de tamaños (S, M, L, XL)
   const sizes = document.getElementById('sizes');
   sizes.addEventListener('click', (e) => {
     const b = e.target.closest('button');
@@ -134,10 +155,12 @@
     [...sizes.children].forEach((x) => x.setAttribute('aria-pressed', x === b));
   });
 
-  // Hooks para que el HTML controle el carrusel
+  // EXPONER FUNCIONES GLOBALES PARA EL HTML
+  // Esto permite que al cambiar de página o abrir un modal, el carrusel se pause.
   window.pauseOrbit = stop;
   window.resumeOrbit = restart;
 
+  // Inicializar el carrusel
   place();
   paint(0);
   restart();
