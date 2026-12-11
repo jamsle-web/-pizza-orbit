@@ -1,5 +1,4 @@
 (() => {
-  // Configuración de las pizzas (imágenes locales)
   const VARIANTS = [
     { name: 'Margherita',     img: 'img/margherita.png', bg: ['#e85d3a', '#a62d1a'], ink: '#fff8f2', sw: ['#e85d3a', '#c94a2a', '#8f2a14'], price: 12.90, was: 16.90 },
     { name: 'Pepperoni',      img: 'img/pepperoni.png',  bg: ['#d93a2b', '#7a0f0a'], ink: '#fff5f2', sw: ['#d93a2b', '#b82a1e', '#6e0d08'], price: 14.90, was: 18.90 },
@@ -10,7 +9,6 @@
 
   const pizza = (v) => `<img class="jacket" src="${v.img}" alt="Pizza ${v.name}" width="900" height="900" draggable="false" decoding="async">`;
 
-  // Precargar imágenes
   VARIANTS.forEach((v) => { const im = new Image(); im.src = v.img; });
 
   const stage = document.getElementById('stage');
@@ -22,7 +20,6 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let idx = 0, busy = false, timer = 0;
 
-  // Crear swatches de colores
   VARIANTS.forEach((v, i) => {
     const b = document.createElement('button');
     b.setAttribute('role', 'radio');
@@ -46,7 +43,6 @@
     document.getElementById('countNow').textContent = pad(i + 1);
   };
 
-  // Lógica del anillo orbital
   const STEP = 360 / VARIANTS.length;
   const orbs = VARIANTS.map((v, j) => {
     const el = document.createElement('div');
@@ -104,7 +100,6 @@
   
   new ResizeObserver(place).observe(orbit);
 
-  // Control del Autoplay (5 segundos)
   const stop = () => {
     clearTimeout(timer);
     timebar.classList.remove('run');
@@ -122,19 +117,16 @@
   document.getElementById('prev').addEventListener('click', user(() => go(idx - 1, -1)));
   
   addEventListener('keydown', (e) => {
-    // Solo mover con flechas si estamos en la página de inicio
     if (document.getElementById('page-home').style.display !== 'none') {
       if (e.key === 'ArrowRight') { go(idx + 1, 1); restart(); }
       if (e.key === 'ArrowLeft') { go(idx - 1, -1); restart(); }
     }
   });
 
-  // Pausar autoplay al pasar el ratón
   stage.addEventListener('pointerenter', stop);
   stage.addEventListener('pointerleave', restart);
   document.addEventListener('visibilitychange', () => (document.hidden ? stop() : restart()));
 
-  // Selector de tamaños
   const sizes = document.getElementById('sizes');
   sizes.addEventListener('click', (e) => {
     const b = e.target.closest('button');
@@ -142,15 +134,10 @@
     [...sizes.children].forEach((x) => x.setAttribute('aria-pressed', x === b));
   });
 
-  // Lógica para pausar el carrusel cuando se navega a otra sección
-  window.pauseOrbit = function() {
-    stop();
-  };
-  window.resumeOrbit = function() {
-    restart();
-  };
+  // Hooks para que el HTML controle el carrusel
+  window.pauseOrbit = stop;
+  window.resumeOrbit = restart;
 
-  // Inicializar
   place();
   paint(0);
   restart();
